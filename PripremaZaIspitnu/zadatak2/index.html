@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test brzine reakcije</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #222;
+            color: white;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #ffcc00;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            background-color: #ffcc00;
+            cursor: pointer;
+            margin: 15px;
+        }
+
+        button:hover {
+            background-color: orange;
+        }
+
+        #pravokutnik {
+            width: 300px;
+            height: 200px;
+            background-color: gray;
+            margin: 30px auto;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+
+        #poruka {
+            font-size: 24px;
+            color: lightgreen;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>⚡ TEST BRZINE REAKCIJE ⚡</h1>
+
+    <p>Klikni na Pokreni i čekaj da pravokutnik pozeleni.</p>
+    <p>Kada pozeleni, klikni na njega što brže!</p>
+
+    <button id="pokreni">Pokreni</button>
+
+    <div id="pravokutnik"></div>
+
+    <h2 id="poruka">Spreman za igru?</h2>
+
+    <h3 id="vrijeme">Vrijeme reakcije: -</h3>
+
+    <h3 id="najbolje">Najbolje vrijeme: -</h3>
+
+    <script src="js.js"></script>
+
+</body>
+</html>
