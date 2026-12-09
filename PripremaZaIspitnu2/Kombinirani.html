@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini igra</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: lightblue;
+            padding: 30px;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        #rezultat {
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Mini igra</h1>
+
+    <!-- Prikaz bodova -->
+    <p id="rezultat">Bodovi: 0</p>
+
+    <!-- Prikaz stanja igre -->
+    <p id="stanje">Igra nije pokrenuta.</p>
+
+    <!-- Gumbi za upravljanje igrom -->
+    <button id="pokreni">Pokreni igru</button>
+    <button id="bod">Dodaj bod</button>
+
+    <script>
+
+        // Izrada objekta Igra
+        const igra = {
+
+            // Svojstva objekta
+            bodovi: 0,
+            pokrenuta: false,
+
+            // Metoda za pokretanje igre
+            pokreni: function() {
+
+                this.bodovi = 0;
+                this.pokrenuta = true;
+
+                prikazi();
+
+                // Nakon 10 sekundi završava igra
+                setTimeout(() => {
+
+                    this.zavrsi();
+
+                }, 10000);
+
+            },
+
+            // Metoda za dodavanje boda
+            dodajBod: function() {
+
+                // Bod se dodaje samo ako je igra pokrenuta
+                if (this.pokrenuta) {
+
+                    this.bodovi++;
+
+                    prikazi();
+
+                }
+
+            },
+
+            // Metoda za završetak igre
+            zavrsi: function() {
+
+                this.pokrenuta = false;
+
+                prikazi();
+
+            }
+
+        };
+
+        // Funkcija za ažuriranje prikaza
+        function prikazi() {
+
+            document.getElementById("rezultat").textContent =
+                "Bodovi: " + igra.bodovi;
+
+            // Provjera je li igra pokrenuta
+            if (igra.pokrenuta) {
+
+                document.getElementById("stanje").textContent =
+                    "Igra je u tijeku!";
+
+            } else {
+
+                document.getElementById("stanje").textContent =
+                    "Igra je završena! Osvojili ste " +
+                    igra.bodovi + " bodova.";
+
+            }
+
+        }
+
+        // Gumb za pokretanje igre
+        document.getElementById("pokreni")
+        .addEventListener("click", function() {
+
+            igra.pokreni();
+
+        });
+
+        // Gumb za dodavanje bodova
+        document.getElementById("bod")
+        .addEventListener("click", function() {
+
+            igra.dodajBod();
+
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Evidencija uređaja</title>
+
+    <style>
+        /* Osnovni izgled stranice */
+        body {
+            font-family: Arial;
+            background: #e8eef5;
+            text-align: center;
+            padding: 30px;
+        }
+
+        /* Izgled pojedinog uređaja */
+        .uredaj {
+            background: white;
+            padding: 15px;
+            margin: 15px auto;
+            max-width: 450px;
+            border-radius: 10px;
+            box-shadow: 0 0 5px #aaa;
+        }
+
+        /* Izgled gumba */
+        button {
+            padding: 10px 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background: #1745a0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Evidencija uređaja</h1>
+
+    <!-- Gumbi za filtriranje uređaja -->
+    <button id="svi">Prikaži sve uređaje</button>
+    <button id="neispravni">Prikaži samo neispravne</button>
+
+    <!-- Ovdje će se prikazivati uređaji -->
+    <div id="popis"></div>
+
+    <script>
+
+        // Konstruktor za izradu uređaja
+        function Uredaj(naziv, proizvodac, godinaProizvodnje, ispravan) {
+
+            // Svojstva uređaja
+            this.naziv = naziv;
+            this.proizvodac = proizvodac;
+            this.godinaProizvodnje = godinaProizvodnje;
+            this.ispravan = ispravan;
+
+            // Metoda za prikaz podataka o uređaju
+            this.prikaziPodatke = function() {
+                return `
+                    <h3>${this.naziv}</h3>
+                    <p>Proizvođač: ${this.proizvodac}</p>
+                    <p>Godina proizvodnje: ${this.godinaProizvodnje}</p>
+                    <p>Stanje: ${this.ispravan ? "Ispravan" : "Neispravan"}</p>
+                `;
+            };
+
+            // Metoda koja mijenja stanje uređaja
+            this.promijeniStanje = function() {
+                this.ispravan = !this.ispravan;
+            };
+        }
+
+        // Izrada četiri uređaja pomoću konstruktora i new
+        const uredaji = [
+            new Uredaj("Laptop", "HP", 2022, true),
+            new Uredaj("Mobitel", "Samsung", 2023, false),
+            new Uredaj("Televizor", "LG", 2021, true),
+            new Uredaj("Printer", "Canon", 2020, false)
+        ];
+
+        // Funkcija za prikaz uređaja na stranici
+        function prikaziUredaje(samoNeispravne = false) {
+
+            // Dohvaćanje HTML elementa za prikaz
+            const popis = document.getElementById("popis");
+
+            // Brisanje prethodnog prikaza
+            popis.innerHTML = "";
+
+            // Prolazak kroz sve uređaje
+            uredaji.forEach(function(uredaj) {
+
+                // Ako prikazujemo samo neispravne, preskačemo ispravne
+                if (samoNeispravne && uredaj.ispravan) {
+                    return;
+                }
+
+                // Izrada novog HTML elementa za uređaj
+                const div = document.createElement("div");
+                div.className = "uredaj";
+
+                // Dodavanje podataka o uređaju
+                div.innerHTML = uredaj.prikaziPodatke();
+
+                // Izrada gumba za promjenu stanja
+                const gumb = document.createElement("button");
+                gumb.textContent = "Promijeni stanje";
+
+                // Povezivanje gumba s metodom promijeniStanje()
+                gumb.addEventListener("click", function() {
+
+                    // Promjena stanja odabranog uređaja
+                    uredaj.promijeniStanje();
+
+                    // Ponovno prikazivanje uređaja
+                    prikaziUredaje(samoNeispravne);
+                });
+
+                // Dodavanje gumba unutar elementa uređaja
+                div.appendChild(gumb);
+
+                // Dodavanje uređaja na stranicu
+                popis.appendChild(div);
+            });
+        }
+
+        // Gumb za prikaz svih uređaja
+        document.getElementById("svi").addEventListener("click", function() {
+            prikaziUredaje(false);
+        });
+
+        // Gumb za prikaz samo neispravnih uređaja
+        document.getElementById("neispravni").addEventListener("click", function() {
+            prikaziUredaje(true);
+        });
+
+        // Početni prikaz svih uređaja
+        prikaziUredaje();
+
+    </script>
+
+</body>
+</html>

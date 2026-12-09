@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Automobil</title>
+</head>
+<body>
+
+    <h1>Upravljanje automobilom</h1>
+
+    <p id="podaci"></p>
+
+    <button id="upaliti">Upali automobil</button>
+    <button id="ugasiti">Ugasi automobil</button>
+    <button id="ubrzati">Ubrzaj</button>
+
+    <script>
+
+        // Izrada objekta Automobil
+        const automobil = {
+
+            // Svojstva objekta
+            marka: "BMW",
+            model: "Serija 3",
+            brzina: 0,
+            upaljen: false,
+
+            // Metoda za paljenje automobila
+            upali: function() {
+                this.upaljen = true;
+            },
+
+            // Metoda za gašenje automobila
+            ugasi: function() {
+                this.upaljen = false;
+                this.brzina = 0;
+            },
+
+            // Metoda za ubrzavanje automobila
+            ubrzaj: function() {
+
+                if (this.upaljen) {
+                    this.brzina += 10;
+                }
+
+            },
+
+            // Metoda za prikaz podataka
+            prikazi: function() {
+
+                return this.marka + " " + this.model +
+                " | Brzina: " + this.brzina +
+                " km/h | Motor: " +
+                (this.upaljen ? "Upaljen" : "Ugašen");
+
+            }
+
+        };
+
+        // Funkcija za osvježavanje prikaza
+        function prikaziPodatke() {
+
+            document.getElementById("podaci").textContent =
+                automobil.prikazi();
+
+        }
+
+        // Gumb za paljenje automobila
+        document.getElementById("upaliti")
+        .addEventListener("click", function() {
+
+            automobil.upali();
+            prikaziPodatke();
+
+        });
+
+        // Gumb za gašenje automobila
+        document.getElementById("ugasiti")
+        .addEventListener("click", function() {
+
+            automobil.ugasi();
+            prikaziPodatke();
+
+        });
+
+        // Gumb za ubrzavanje
+        document.getElementById("ubrzati")
+        .addEventListener("click", function() {
+
+            automobil.ubrzaj();
+            prikaziPodatke();
+
+        });
+
+        // Početni prikaz
+        prikaziPodatke();
+
+    </script>
+
+</body>
+</html>

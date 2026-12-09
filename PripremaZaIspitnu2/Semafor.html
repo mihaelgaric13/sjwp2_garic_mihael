@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Semafor</title>
+
+    <style>
+        /* Izgled semafora */
+        .semafor {
+            background: black;
+            width: 100px;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 30px auto;
+        }
+
+        /* Izgled pojedinog svjetla */
+        .svjetlo {
+            width: 60px;
+            height: 60px;
+            background: gray;
+            border-radius: 50%;
+            margin: 10px auto;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 style="text-align:center;">Semafor</h1>
+
+    <!-- Tri svjetla semafora -->
+    <div class="semafor">
+        <div id="crveno" class="svjetlo"></div>
+        <div id="zuto" class="svjetlo"></div>
+        <div id="zeleno" class="svjetlo"></div>
+    </div>
+
+    <script>
+
+        // Dohvaćanje svjetala
+        const crveno = document.getElementById("crveno");
+        const zuto = document.getElementById("zuto");
+        const zeleno = document.getElementById("zeleno");
+
+        // Funkcija koja pali crveno svjetlo
+        function upaliCrveno() {
+
+            // Gašenje ostalih svjetala
+            crveno.style.backgroundColor = "red";
+            zuto.style.backgroundColor = "gray";
+            zeleno.style.backgroundColor = "gray";
+
+            // Nakon 2 sekunde pali žuto
+            setTimeout(upaliZuto, 2000);
+
+        }
+
+        // Funkcija koja pali žuto svjetlo
+        function upaliZuto() {
+
+            crveno.style.backgroundColor = "gray";
+            zuto.style.backgroundColor = "yellow";
+            zeleno.style.backgroundColor = "gray";
+
+            // Nakon 2 sekunde pali zeleno
+            setTimeout(upaliZeleno, 2000);
+
+        }
+
+        // Funkcija koja pali zeleno svjetlo
+        function upaliZeleno() {
+
+            crveno.style.backgroundColor = "gray";
+            zuto.style.backgroundColor = "gray";
+            zeleno.style.backgroundColor = "green";
+
+            // Nakon 2 sekunde ponovno pali crveno
+            setTimeout(upaliCrveno, 2000);
+
+        }
+
+        // Pokretanje semafora
+        upaliCrveno();
+
+    </script>
+
+</body>
+</html>

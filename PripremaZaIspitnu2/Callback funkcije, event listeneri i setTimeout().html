@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Callback funkcije</title>
+</head>
+<body>
+
+    <h1>Pokretanje zadatka</h1>
+
+    <button id="pokreni">Pokreni</button>
+
+    <p id="poruka">Čekanje pokretanja...</p>
+
+    <script>
+
+        // Funkcija koja će se izvršiti nakon određenog vremena
+        function prikaziPoruku() {
+
+            document.getElementById("poruka").textContent =
+                "Uspješno izvršeno!";
+
+        }
+
+        // Funkcija koja prima drugu funkciju kao argument
+        function pokreniZadatak(callback) {
+
+            document.getElementById("poruka").textContent =
+                "Zadatak se izvršava...";
+
+            // Pozivanje callback funkcije nakon 3 sekunde
+            setTimeout(callback, 3000);
+
+        }
+
+        // Povezivanje gumba s događajem klika
+        document.getElementById("pokreni")
+        .addEventListener("click", function() {
+
+            // Slanje funkcije kao argument
+            pokreniZadatak(prikaziPoruku);
+
+        });
+
+    </script>
+
+</body>
+</html>

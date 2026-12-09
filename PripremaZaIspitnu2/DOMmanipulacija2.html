@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Unos podataka</title>
+</head>
+<body>
+
+    <h1>Unos korisnika</h1>
+
+    <!-- Polje za unos imena -->
+    <input type="text" id="ime" placeholder="Unesi ime">
+
+    <!-- Polje za unos prezimena -->
+    <input type="text" id="prezime" placeholder="Unesi prezime">
+
+    <button id="gumb">Pošalji</button>
+
+    <!-- Ovdje prikazujemo rezultat -->
+    <h2 id="rezultat"></h2>
+
+    <script>
+
+        // Dohvaćanje gumba
+        const gumb = document.getElementById("gumb");
+
+        // Povezivanje događaja klika
+        gumb.addEventListener("click", function() {
+
+            // Čitanje vrijednosti iz input polja
+            const ime = document.getElementById("ime").value;
+            const prezime = document.getElementById("prezime").value;
+
+            // Provjera je li korisnik nešto upisao
+            if (ime === "" || prezime === "") {
+
+                alert("Unesi ime i prezime!");
+
+            } else {
+
+                // Ispis pozdravne poruke
+                document.getElementById("rezultat").textContent =
+                    "Pozdrav, " + ime + " " + prezime + "!";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

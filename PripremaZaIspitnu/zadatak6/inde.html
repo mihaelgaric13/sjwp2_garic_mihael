@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini igra</title>
+
+    <style>
+        /* Osnovni izgled stranice */
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #e8eef5;
+            padding: 30px;
+        }
+
+        /* Prostor unutar kojeg se igrač kreće */
+        #prostor {
+            width: 500px;
+            height: 350px;
+            background: white;
+            border: 3px solid black;
+            margin: 20px auto;
+            position: relative;
+        }
+
+        /* Izgled igrača */
+        #igrac {
+            width: 40px;
+            height: 40px;
+            position: absolute;
+            background: blue;
+            left: 0;
+            top: 0;
+        }
+
+        /* Izgled gumba Reset */
+        button {
+            padding: 10px 25px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1745a0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Mini igra - upravljanje likom</h1>
+
+    <!-- Upute za upravljanje igračem -->
+    <p>Koristi strelice ili tipke W, A, S, D za pomicanje.</p>
+
+    <!-- Prostor za kretanje igrača -->
+    <div id="prostor">
+
+        <!-- Igrač koji se pomiče -->
+        <div id="igrac"></div>
+
+    </div>
+
+    <!-- Gumb za vraćanje igrača na početnu poziciju -->
+    <button id="reset">Reset</button>
+
+    <script>
+
+        // Izrada objekta Igrac
+        const igrac = {
+
+            // Svojstva igrača
+            x: 0,
+            y: 0,
+            brzina: 10,
+            boja: "blue",
+
+            // Pomicanje igrača ulijevo
+            pomakniLijevo: function() {
+                this.x -= this.brzina;
+            },
+
+            // Pomicanje igrača udesno
+            pomakniDesno: function() {
+                this.x += this.brzina;
+            },
+
+            // Pomicanje igrača prema gore
+            pomakniGore: function() {
+                this.y -= this.brzina;
+            },
+
+            // Pomicanje igrača prema dolje
+            pomakniDolje: function() {
+                this.y += this.brzina;
+            }
+        };
+
+        // Dohvaćanje prostora i igrača iz HTML-a
+        const prostor = document.getElementById("prostor");
+        const lik = document.getElementById("igrac");
+
+        // Funkcija za prikaz položaja igrača
+        function prikaziIgraca() {
+
+            // Izračun maksimalnog pomaka po širini i visini
+            const maxX = prostor.clientWidth - lik.offsetWidth;
+            const maxY = prostor.clientHeight - lik.offsetHeight;
+
+            // Ograničavanje igrača da ne izađe iz prostora
+            igrac.x = Math.max(0, Math.min(igrac.x, maxX));
+            igrac.y = Math.max(0, Math.min(igrac.y, maxY));
+
+            // Postavljanje položaja igrača pomoću CSS-a
+            lik.style.left = igrac.x + "px";
+            lik.style.top = igrac.y + "px";
+
+            // Postavljanje boje igrača
+            lik.style.backgroundColor = igrac.boja;
+        }
+
+        // Prepoznavanje pritisnute tipke na tipkovnici
+        document.addEventListener("keydown", function(event) {
+
+            // Provjera koja je tipka pritisnuta
+            switch (event.key.toLowerCase()) {
+
+                // Strelica lijevo ili tipka A
+                case "arrowleft":
+                case "a":
+                    igrac.pomakniLijevo();
+                    break;
+
+                // Strelica desno ili tipka D
+                case "arrowright":
+                case "d":
+                    igrac.pomakniDesno();
+                    break;
+
+                // Strelica gore ili tipka W
+                case "arrowup":
+                case "w":
+                    igrac.pomakniGore();
+                    break;
+
+                // Strelica dolje ili tipka S
+                case "arrowdown":
+                case "s":
+                    igrac.pomakniDolje();
+                    break;
+            }
+
+            // Ažuriranje položaja igrača nakon pomicanja
+            prikaziIgraca();
+        });
+
+        // Povezivanje gumba Reset
+        document.getElementById("reset").addEventListener("click", function() {
+
+            // Vraćanje igrača na početnu poziciju
+            igrac.x = 0;
+            igrac.y = 0;
+
+            // Ažuriranje prikaza
+            prikaziIgraca();
+        });
+
+        // Početni prikaz igrača
+        prikaziIgraca();
+
+    </script>
+
+</body>
+</html>

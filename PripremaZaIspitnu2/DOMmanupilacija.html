@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM manipulacija</title>
+</head>
+<body>
+
+    <h1 id="naslov">Moj naslov</h1>
+
+    <p id="tekst">Ovo je početni tekst.</p>
+
+    <button id="promijeniTekst">Promijeni tekst</button>
+    <button id="promijeniBoju">Promijeni boju</button>
+    <button id="reset">Reset</button>
+
+    <script>
+
+        // Dohvaćanje HTML elemenata pomoću DOM-a
+        const naslov = document.getElementById("naslov");
+        const tekst = document.getElementById("tekst");
+
+        // Klikom mijenjamo tekst paragrafa
+        document.getElementById("promijeniTekst")
+        .addEventListener("click", function() {
+
+            tekst.textContent = "Tekst je uspješno promijenjen!";
+            naslov.textContent = "Novi naslov";
+
+        });
+
+        // Klikom mijenjamo boju pozadine
+        document.getElementById("promijeniBoju")
+        .addEventListener("click", function() {
+
+            document.body.style.backgroundColor = "lightblue";
+
+        });
+
+        // Vraćanje početnog izgleda
+        document.getElementById("reset")
+        .addEventListener("click", function() {
+
+            tekst.textContent = "Ovo je početni tekst.";
+            naslov.textContent = "Moj naslov";
+            document.body.style.backgroundColor = "white";
+
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Digitalni termostat</title>
+
+    <style>
+        /* Osnovni izgled stranice */
+        body {
+            font-family: Arial;
+            background: #e8eef5;
+            text-align: center;
+            padding: 40px;
+        }
+
+        /* Okvir termostata */
+        .termostat {
+            background: white;
+            padding: 30px;
+            max-width: 400px;
+            margin: auto;
+            border-radius: 15px;
+            box-shadow: 0 0 10px #aaa;
+        }
+
+        /* Izgled gumba */
+        button {
+            padding: 10px 18px;
+            margin: 5px;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Boja gumba kada prijeđemo mišem */
+        button:hover {
+            background: #1745a0;
+        }
+
+        #stanje {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="termostat">
+        <h1>Digitalni termostat</h1>
+
+        <!-- Prikaz trenutne temperature -->
+        <h2 id="temperatura"></h2>
+
+        <!-- Gumbi za uključivanje i isključivanje -->
+        <button id="ukljuci">Uključi</button>
+        <button id="iskljuci">Isključi</button>
+
+        <hr>
+
+        <!-- Gumbi za promjenu zadane temperature -->
+        <h3>Zadana temperatura</h3>
+
+        <button id="smanji">-</button>
+        <span id="zadanaTemperatura"></span>
+        <button id="povecaj">+</button>
+
+        <!-- Prikaz stanja termostata -->
+        <p id="stanje"></p>
+    </div>
+
+    <script>
+        // Izrada objekta termostat pomoću objektnog literala
+        const termostat = {
+
+            // Svojstva objekta
+            temperatura: 20,
+            zadanaTemperatura: 22,
+            ukljucen: false,
+
+            // Metoda za uključivanje termostata
+            ukljuci: function() {
+                this.ukljucen = true;
+            },
+
+            // Metoda za isključivanje termostata
+            iskljuci: function() {
+                this.ukljucen = false;
+            },
+
+            // Metoda za povećanje temperature za 1 stupanj
+            povecaj: function() {
+                if (this.ukljucen) {
+                    this.zadanaTemperatura++;
+                }
+            },
+
+            // Metoda za smanjenje temperature za 1 stupanj
+            smanji: function() {
+                if (this.ukljucen) {
+                    this.zadanaTemperatura--;
+                }
+            },
+
+            // Metoda koja vraća tekstualni prikaz stanja
+            prikaziStanje: function() {
+                return "Termostat je " +
+                    (this.ukljucen ? "uključen" : "isključen") +
+                    ". Trenutna temperatura: " + this.temperatura +
+                    " °C. Zadana temperatura: " +
+                    this.zadanaTemperatura + " °C.";
+            }
+        };
+
+        // Funkcija za ažuriranje prikaza na stranici
+        function prikazi() {
+
+            // Prikaz trenutne temperature
+            document.getElementById("temperatura").textContent =
+                "Trenutna temperatura: " + termostat.temperatura + " °C";
+
+            // Prikaz zadane temperature
+            document.getElementById("zadanaTemperatura").textContent =
+                termostat.zadanaTemperatura + " °C";
+
+            // Dohvaćanje teksta o stanju termostata
+            let poruka = termostat.prikaziStanje();
+
+            // Provjera je li potrebno grijanje
+            if (termostat.ukljucen &&
+                termostat.zadanaTemperatura > termostat.temperatura) {
+
+                poruka += " Grijanje uključeno.";
+            }
+
+            // Ispis stanja na HTML stranici
+            document.getElementById("stanje").textContent = poruka;
+        }
+
+        // Povezivanje gumba Uključi s metodom ukljuci()
+        document.getElementById("ukljuci").addEventListener("click", function() {
+            termostat.ukljuci();
+            prikazi();
+        });
+
+        // Povezivanje gumba Isključi s metodom iskljuci()
+        document.getElementById("iskljuci").addEventListener("click", function() {
+            termostat.iskljuci();
+            prikazi();
+        });
+
+        // Povezivanje gumba + s metodom povecaj()
+        document.getElementById("povecaj").addEventListener("click", function() {
+            termostat.povecaj();
+            prikazi();
+        });
+
+        // Povezivanje gumba - s metodom smanji()
+        document.getElementById("smanji").addEventListener("click", function() {
+            termostat.smanji();
+            prikazi();
+        });
+
+        // Početni prikaz termostata
+        prikazi();
+
+    </script>
+
+</body>
+</html>
