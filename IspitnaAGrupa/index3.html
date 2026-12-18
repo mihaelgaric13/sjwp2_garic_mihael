@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informacije o mobitelu</title>
+</head>
+<body>
+    <h1>Informacije o mobitelu</h1>
+
+   <p id="podaci"></p>
+
+    <button id="napuni">Napuni mobitel</button>
+    <button id="koristi">Koristi bateriju</button>
+
+
+
+
+    <script>
+const telefon ={
+            marka: "Iphone",
+            model: "17 Pro",
+            kapacitetBaterije: 100,
+            razinaBaterije: 100,
+
+
+            prikaziPodatke: function() {
+                return "Marka: " + this.marka +
+                       "<br>Model: " + this.model +
+                       "<br>KapacitetBaterije: " + this.kapacitetBaterije + " %" +
+                       "<br>RazinaBaterije: " + this.razinaBaterije + " %";
+            },
+
+            
+            napuni: function() {
+                this.razinaBaterije += 10;
+
+                if(this.razinaBaterije > 100){
+                    this.razinaBaterije = 100;
+                }
+            },
+
+            
+            koristi: function() {
+                this.razinaBaterije -= 10;
+
+                if (this.razinaBaterije < 0) {
+                    this.razinaBaterije = 0;
+                }
+               
+            }
+
+};
+        const podaci = document.getElementById("podaci");
+        const napuni = document.getElementById("napuni");
+        const koristi = document.getElementById("koristi");
+
+    
+        podaci.innerHTML = telefon.prikaziPodatke();
+
+        
+        napuni.addEventListener("click", function() {
+            telefon.napuni();
+            podaci.innerHTML = telefon.prikaziPodatke();
+        });
+
+       
+        koristi.addEventListener("click", function() {
+            telefon.koristi();
+            podaci.innerHTML = telefon.prikaziPodatke();
+        });
+
+
+
+
+
+    </script>
+</body>
+</html>

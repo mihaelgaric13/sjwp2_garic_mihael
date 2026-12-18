@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promjena velicine teksta</title>
+</head>
+<body>
+    <h1>Promjena veličine teksta</h1>
+    <p id="tekst">Volim te Hajduče,Odkad znam za sebe,i nakon pobjede,I kad ti ne ide,Uvijek sam uz tebe</p>
+
+    <button id="povecaj">Povećaj</button>
+
+    <button id="smanji">Smanji</button>
+
+    <button id="vrati">Vrati početnu veličinu</button>
+
+    <script>
+        const tekst = document.getElementById("tekst");
+        const pocetnaVelicina = 16;
+        let velicina = pocetnaVelicina;
+
+        tekst.style.fontSize = pocetnaVelicina + "px";
+
+        document.getElementById("povecaj").addEventListener("click", function () {
+            velicina += 2;
+            tekst.style.fontSize = velicina + "px";
+        });
+
+        document.getElementById("smanji").addEventListener("click", function () {
+            velicina = Math.max(10, velicina - 2);
+            tekst.style.fontSize = velicina + "px";
+        });
+
+        document.getElementById("vrati").addEventListener("click", function () {
+            velicina = pocetnaVelicina;
+            tekst.style.fontSize = velicina + "px";
+        });
+    </script>
+</body>
+</html>
