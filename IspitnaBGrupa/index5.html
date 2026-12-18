@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Test brzine reakcije</title>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+        }
+
+        #podrucje {
+            width: 80%;
+            height: 300px;
+            background-color: lightgray;
+            margin: 30px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Test brzine reakcije</h1>
+
+    <button id="zapocni">Započni test</button>
+
+    <div id="podrucje">
+        Pritisnite Započni test
+    </div>
+
+    <h2 id="rezultat">Vrijeme reakcije: -- ms</h2>
+
+    <script>
+        // Definiranje objekta testReakcije
+        const testReakcije = {
+
+            vrijemePocetka: 0,
+            vrijemeReakcije: 0,
+            pokrenut: false,
+            timerId: null,
+
+            // Pokretanje testa
+            pokreni: function() {
+
+                const podrucje = document.getElementById("podrucje");
+                const rezultat = document.getElementById("rezultat");
+
+                clearTimeout(this.timerId);
+
+                this.pokrenut = false;
+                this.vrijemePocetka = 0;
+                this.vrijemeReakcije = 0;
+
+                podrucje.style.backgroundColor = "lightgray";
+                podrucje.textContent = "Čekajte zeleni signal...";
+                rezultat.textContent = "Vrijeme reakcije: -- ms";
+
+                // Nasumično vrijeme između 2 i 5 sekundi
+                const cekanje = Math.floor(Math.random() * 3000) + 2000;
+
+                // Poziv metode kao callback funkcije
+                this.timerId = setTimeout(() => {
+                    this.prikaziSignal();
+                }, cekanje);
+            },
+
+            // Prikaz zelenog signala
+            prikaziSignal: function() {
+
+                const podrucje = document.getElementById("podrucje");
+
+                podrucje.style.backgroundColor = "green";
+                podrucje.textContent = "KLIKNI!";
+
+                this.vrijemePocetka = Date.now();
+                this.pokrenut = true;
+            },
+
+            // Mjerenje reakcije
+            izmjeriReakciju: function() {
+
+                const podrucje = document.getElementById("podrucje");
+                const rezultat = document.getElementById("rezultat");
+
+                if (!this.pokrenut) {
+
+                    // Ako se klikne prerano
+                    if (this.timerId !== null) {
+                        clearTimeout(this.timerId);
+                        this.timerId = null;
+
+                        podrucje.style.backgroundColor = "red";
+                        podrucje.textContent = "Prerano ste kliknuli!";
+
+                        rezultat.textContent = "Pokušajte ponovno.";
+                    }
+
+                    return;
+                }
+
+                // Izračun vremena reakcije
+                this.vrijemeReakcije = Date.now() - this.vrijemePocetka;
+
+                this.pokrenut = false;
+
+                podrucje.style.backgroundColor = "lightgray";
+                podrucje.textContent = "Test završen!";
+
+                rezultat.textContent =
+                    "Vaše vrijeme reakcije je: " +
+                    this.vrijemeReakcije + " ms";
+            }
+        };
+
+        // Dohvaćanje gumba i područja
+        const zapocni = document.getElementById("zapocni");
+        const podrucje = document.getElementById("podrucje");
+
+        // Pokretanje testa
+        zapocni.addEventListener("click", function() {
+            testReakcije.pokreni();
+        });
+
+        // Klik na područje za reakciju
+        podrucje.addEventListener("click", function() {
+            testReakcije.izmjeriReakciju();
+        });
+
+    </script>
+
+</body>
+</html>

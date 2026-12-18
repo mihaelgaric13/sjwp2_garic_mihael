@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Promjena izgleda</title>
+</head>
+<body>
+
+    <h1>Promjena izgleda</h1>
+
+    <p id="tekst">
+        Ovo je proizvoljan tekst kojem možemo mijenjati boju.
+    </p>
+
+    <button id="crvena">Crvena</button>
+    <button id="plava">Plava</button>
+    <button id="zelena">Zelena</button>
+
+    <script>
+        // Dohvaćanje odlomka i gumba
+        const tekst = document.getElementById("tekst");
+
+        const crvena = document.getElementById("crvena");
+        const plava = document.getElementById("plava");
+        const zelena = document.getElementById("zelena");
+
+        // Promjena boje teksta
+        crvena.addEventListener("click", function() {
+            tekst.style.color = "red";
+        });
+
+        plava.addEventListener("click", function() {
+            tekst.style.color = "blue";
+        });
+
+        zelena.addEventListener("click", function() {
+            tekst.style.color = "green";
+        });
+    </script>
+
+</body>
+</html>

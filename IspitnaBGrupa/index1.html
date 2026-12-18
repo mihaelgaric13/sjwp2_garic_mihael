@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Pozdravna poruka</title>
+</head>
+<body>
+
+    <h1>Dobrodošli</h1>
+
+    <input type="text" id="ime" placeholder="Unesite ime">
+
+    <button id="gumb">Prikaži poruku</button>
+
+    <p id="poruka"></p>
+
+    <script>
+        // Dohvaćanje elemenata pomoću DOM-a
+        const ime = document.getElementById("ime");
+        const gumb = document.getElementById("gumb");
+        const poruka = document.getElementById("poruka");
+
+        // Obrada klika na gumb
+        gumb.addEventListener("click", function() {
+
+            if (ime.value.trim() === "") {
+                poruka.textContent = "Molimo unesite ime!";
+            } else {
+                poruka.textContent =
+                    "Pozdrav, " + ime.value + "! Dobrodošao na stranicu.";
+            }
+
+        });
+    </script>
+
+</body>
+</html>

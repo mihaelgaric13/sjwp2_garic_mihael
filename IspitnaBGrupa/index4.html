@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Digitalni semafor</title>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+        }
+
+        .semafor {
+            background-color: #333;
+            width: 120px;
+            padding: 15px;
+            margin: 20px auto;
+            border-radius: 20px;
+        }
+
+        .svjetlo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #777;
+            margin: 10px auto;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Digitalni semafor</h1>
+
+    <div class="semafor">
+        <div id="crveno" class="svjetlo"></div>
+        <div id="zuto" class="svjetlo"></div>
+        <div id="zeleno" class="svjetlo"></div>
+    </div>
+
+    <button id="pokreni">Pokreni</button>
+    <button id="zaustavi">Zaustavi</button>
+
+    <script>
+        // Definiranje objekta semafor
+        const semafor = {
+            trenutnoSvjetlo: -1,
+            timerId: null,
+
+            // Metoda za promjenu svjetla
+            promijeniSvjetlo: function() {
+
+                this.trenutnoSvjetlo++;
+
+                if (this.trenutnoSvjetlo > 4) {
+                    this.trenutnoSvjetlo = 0;
+                }
+
+                // Dohvaćanje svjetala
+                const crveno = document.getElementById("crveno");
+                const zuto = document.getElementById("zuto");
+                const zeleno = document.getElementById("zeleno");
+
+                // Gašenje svih svjetala
+                crveno.style.backgroundColor = "#777";
+                zuto.style.backgroundColor = "#777";
+                zeleno.style.backgroundColor = "#777";
+
+                // Redoslijed svjetala
+                if (this.trenutnoSvjetlo === 0) {
+                    crveno.style.backgroundColor = "red";
+                }
+
+                else if (this.trenutnoSvjetlo === 1) {
+                    crveno.style.backgroundColor = "red";
+                    zuto.style.backgroundColor = "yellow";
+                }
+
+                else if (this.trenutnoSvjetlo === 2) {
+                    zeleno.style.backgroundColor = "green";
+                }
+
+                else if (this.trenutnoSvjetlo === 3) {
+                    zuto.style.backgroundColor = "yellow";
+                }
+
+                else if (this.trenutnoSvjetlo === 4) {
+                    crveno.style.backgroundColor = "red";
+                }
+
+                // Ponovno pokretanje nakon 2 sekunde
+                this.timerId = setTimeout(() => {
+                    this.promijeniSvjetlo();
+                }, 2000);
+            },
+
+            // Zaustavljanje semafora
+            zaustavi: function() {
+                clearTimeout(this.timerId);
+                this.timerId = null;
+            }
+        };
+
+        // Gumb Pokreni
+        document.getElementById("pokreni")
+            .addEventListener("click", function() {
+
+                // Sprječava višestruko pokretanje
+                if (semafor.timerId === null) {
+                    semafor.promijeniSvjetlo();
+                }
+            });
+
+        // Gumb Zaustavi
+        document.getElementById("zaustavi")
+            .addEventListener("click", function() {
+
+                semafor.zaustavi();
+            });
+    </script>
+
+</body>
+</html>

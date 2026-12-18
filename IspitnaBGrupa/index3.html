@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Informacije o automobilu</title>
+</head>
+<body>
+
+    <h1>Informacije o automobilu</h1>
+
+    <p id="podaci"></p>
+
+    <button id="ubrzaj">Ubrzaj</button>
+    <button id="uspori">Uspori</button>
+
+    <script>
+        // Definiranje objekta automobil
+        const automobil = {
+            marka: "BMW",
+            model: "Serija 3",
+            godina: 2022,
+            brzina: 100,
+
+            // Metoda za prikaz podataka
+            prikaziPodatke: function() {
+                return "Marka: " + this.marka +
+                       "<br>Model: " + this.model +
+                       "<br>Godina: " + this.godina +
+                       "<br>Brzina: " + this.brzina + " km/h";
+            },
+
+            // Povećavanje brzine
+            ubrzaj: function() {
+                this.brzina += 10;
+            },
+
+            // Smanjivanje brzine
+            uspori: function() {
+                this.brzina -= 10;
+
+                if (this.brzina < 0) {
+                    this.brzina = 0;
+                }
+            }
+        };
+
+        // Dohvaćanje elemenata
+        const podaci = document.getElementById("podaci");
+        const ubrzaj = document.getElementById("ubrzaj");
+        const uspori = document.getElementById("uspori");
+
+        // Prikaz početnih podataka
+        podaci.innerHTML = automobil.prikaziPodatke();
+
+        // Klik na gumb Ubrzaj
+        ubrzaj.addEventListener("click", function() {
+            automobil.ubrzaj();
+            podaci.innerHTML = automobil.prikaziPodatke();
+        });
+
+        // Klik na gumb Uspori
+        uspori.addEventListener("click", function() {
+            automobil.uspori();
+            podaci.innerHTML = automobil.prikaziPodatke();
+        });
+    </script>
+
+</body>
+</html>
